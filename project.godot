@@ -1,0 +1,11 @@
+; Engine configuration file.
+; Medieval Realms - starter prototype
+config_version=5
+
+[application]
+config/name="MEDIEVAL REALMS: Rise of Empires"
+run/main_scene="res://Main.tscn"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
