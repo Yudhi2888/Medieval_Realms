@@ -10,16 +10,16 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Build Android APK
+        shell: bash
         run: |
           mkdir -p build
           docker run --rm \
-            -v "$PWD":/project \
+            -v "$PWD:/project" \
             -w /project \
             barichello/godot-ci:4.3 \
             godot --headless --path /project \
