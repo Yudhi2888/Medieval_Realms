@@ -15,14 +15,15 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Build APK using Godot CI
+      - name: Build Android APK
         run: |
+          mkdir -p build
           docker run --rm \
             -v "$PWD":/project \
             -w /project \
             barichello/godot-ci:4.3 \
             godot --headless --path /project \
-            --export-debug Android /project/build/Medieval_Realms.apk
+            --export-debug "Android" /project/build/Medieval_Realms.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
